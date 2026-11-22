@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <!-- PAGINA MIS TURNOS: la tabla contiene reservas ficticias. Los botones Cancelar son visuales y no eliminan datos sin JavaScript/backend. -->
+  <!-- Tabla de reservas de ejemplo. Los botones de cancelación no ejecutan operaciones sobre un servidor. -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
     <div class="cabecera__interior contenedor">
@@ -26,7 +26,7 @@
     <h1>Mis turnos</h1>
     <p class="portal__intro">Reservas de muestra de la vivienda 3.º A. Los botones Cancelar son demostrativos hasta incorporar lógica de reservas.</p>
     <div class="tabla-desplazable" role="region" aria-label="Reservas de ejemplo de la vivienda 3.º A" tabindex="0">
-      <!-- CAMBIO RAPIDO: modifica las filas <tr> de <tbody> para cambiar los turnos de ejemplo. Los titulos van en <th scope="col">. -->
+      <!-- El tbody contiene los registros y las cabeceras con scope="col" identifican cada columna. -->
       <table class="tabla-reservas">
         <caption class="tabla-reservas__titulo">Mis reservas de ejemplo</caption>
         <thead>

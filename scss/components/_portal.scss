@@ -1,5 +1,5 @@
-// ESTILOS DE PAGINAS: formulario, resumen, textos legales y tabla Mis turnos.
-// Para buscar una regla: .formulario (controles), .resumen (datos), .lectura (normas/legales), .tabla-reservas.
+// Estilos comunes para formularios, resúmenes, documentos de lectura y tablas.
+// Bloques BEM: .formulario, .resumen, .lectura y .tabla-reservas.
 @use "../abstracts" as *;
 
 @layer components {

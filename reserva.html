@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <!-- PAGINA CONFIRMACION: resumen de ejemplo, cantidad de invitados y aviso de Bizum. El formulario enlaza al justificante; no se guarda ninguna reserva real. -->
+  <!-- Confirmación de reserva: resumen del turno, número de invitados y aviso de pago. Es una demostración sin persistencia de datos. -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
     <div class="cabecera__interior contenedor">
@@ -25,7 +25,7 @@
   <main id="contenido" class="contenedor portal" tabindex="-1">
     <h1>Confirmar reserva</h1>
     <p class="portal__intro">Comprueba los detalles, elige los invitados y acepta las normas antes de continuar.</p>
-    <!-- CAMBIO RAPIDO: opciones de invitados y texto de Bizum se editan aqui. Sus estilos estan en _invitados.scss y _aviso.scss. -->
+    <!-- El formulario utiliza radios para los invitados y contiene un aviso informativo del pago por Bizum. -->
     <form class="formulario" action="justificante.html" method="get">
       <section class="resumen" aria-labelledby="titulo-resumen">
         <h2 id="titulo-resumen">Resumen del turno</h2>

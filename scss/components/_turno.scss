@@ -1,5 +1,5 @@
-// TARJETA DE TURNO: .turno es el bloque; __hora/__estado/__control son elementos BEM.
-// :has(:checked) marca la opcion elegida; :has(:disabled) marca la ocupada.
+// El bloque .turno agrupa el control, la hora y el estado mediante elementos BEM.
+// :has(:checked) representa el turno seleccionado y :has(:disabled) el turno ocupado.
 @use "../abstracts" as *;
 
 @layer components {

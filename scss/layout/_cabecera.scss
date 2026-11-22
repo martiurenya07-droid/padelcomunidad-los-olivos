@@ -1,5 +1,5 @@
-// CABECERA COMUN: .salto aparece al pulsar Tab; .menu__lista organiza los enlaces.
-// Si quieres cambiar separacion o alineacion del menu, edita las reglas de este archivo.
+// La cabecera contiene el enlace de salto accesible y la navegación principal.
+// El menú utiliza Flexbox para distribuir los enlaces y permitir el salto de línea.
 @use "../abstracts" as *;
 
 @layer layout {

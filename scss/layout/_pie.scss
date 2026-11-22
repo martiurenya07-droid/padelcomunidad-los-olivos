@@ -1,5 +1,5 @@
-// PIE COMUN: aqui se cambia el ASPECTO del contacto y enlaces legales.
-// El TEXTO del pie esta repetido dentro de cada HTML; no se cambia desde SCSS.
+// Estilos del pie: disposición de los datos de contacto y navegación legal.
+// El contenido del pie se repite en los documentos HTML; este parcial define su presentación.
 @use "../abstracts" as *;
 
 @layer layout {
