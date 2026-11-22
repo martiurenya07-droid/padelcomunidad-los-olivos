@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <!-- PAGINA TURNOS: formulario de seleccion. Los datos salen por GET hacia reserva.html. La pista y la hora se eligen con radios; una hora ocupada usa disabled. -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
+  <!-- CABECERA COMPARTIDA: cambiar menu aqui no cambia automaticamente las otras paginas; el estilo se modifica en scss/layout/_cabecera.scss. -->
   <header class="cabecera">
     <div class="cabecera__interior contenedor">
       <a class="cabecera__marca" href="index.html">Pádel Los Olivos</a>
@@ -24,6 +26,7 @@
   <main id="contenido" class="contenedor portal" tabindex="-1">
     <h1>Reservar un turno</h1>
     <p class="portal__intro">Elige fecha, pista y hora. Cada turno dura 60 minutos y las pistas abren de 08:30 a 22:30.</p>
+    <!-- CAMBIO RAPIDO: fecha, pistas y horarios se editan aqui. Para cambiar el aspecto de las tarjetas, mira scss/components/_turno.scss. -->
     <form class="formulario" action="reserva.html" method="get">
       <div class="formulario__grupo">
         <label for="fecha-reserva">Fecha de la reserva</label>
@@ -62,6 +65,7 @@
       <button class="boton formulario__enviar" type="submit">Continuar a confirmar reserva</button>
     </form>
   </main>
+  <!-- PIE COMPARTIDO: datos ficticios del titular y enlaces legales. Su CSS esta en scss/layout/_pie.scss. -->
   <footer class="pie">
     <div class="pie__interior contenedor">
       <address class="pie__datos">

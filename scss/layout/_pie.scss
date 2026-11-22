@@ -1,3 +1,5 @@
+// PIE COMUN: aqui se cambia el ASPECTO del contacto y enlaces legales.
+// El TEXTO del pie esta repetido dentro de cada HTML; no se cambia desde SCSS.
 @use "../abstracts" as *;
 
 @layer layout {
