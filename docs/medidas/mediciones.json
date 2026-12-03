@@ -1,0 +1,44 @@
+[
+  {
+    "page": "index.html",
+    "width": 390,
+    "height": 844,
+    "percent": "81.3 %",
+    "file": "docs/medidas/index-390.png"
+  },
+  {
+    "page": "index.html",
+    "width": 768,
+    "height": 1024,
+    "percent": "84.1 %",
+    "file": "docs/medidas/index-768.png"
+  },
+  {
+    "page": "index.html",
+    "width": 1440,
+    "height": 900,
+    "percent": "74.8 %",
+    "file": "docs/medidas/index-1440.png"
+  },
+  {
+    "page": "reserva.html",
+    "width": 390,
+    "height": 844,
+    "percent": "81.3 %",
+    "file": "docs/medidas/reserva-390.png"
+  },
+  {
+    "page": "reserva.html",
+    "width": 768,
+    "height": 1024,
+    "percent": "84.1 %",
+    "file": "docs/medidas/reserva-768.png"
+  },
+  {
+    "page": "reserva.html",
+    "width": 1440,
+    "height": 900,
+    "percent": "75.5 %",
+    "file": "docs/medidas/reserva-1440.png"
+  }
+]

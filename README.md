@@ -42,3 +42,55 @@ Abre `index.html` en navegador/Live Preview y recorre las siete páginas. Para v
 - **Validación HTML:** se incluyen las nueve capturas de resultados del validador W3C (siete páginas y dos plantillas) en `docs/validacion/`. `npm run check` valida Sass y Stylelint; la validación HTML se realiza por separado.
 
 Más información: `docs/ficha-caso.md`, `docs/decisiones.md` (Fase 1) y `docs/fase2-decisiones.md` (Fase 2).
+
+## Fase 3: layout responsive
+
+Las páginas se construyen Mobile-First. El mismo menú HTML es una barra fija inferior
+por debajo de `md` (768 px) y vuelve a la cabecera desde ese ancho. La reserva
+cambia a dos columnas desde `lg` (1024 px); su resumen queda en la columna derecha
+mediante `position: sticky`. Los documentos legales muestran el índice a un lado
+desde `lg`, mientras que la lista de turnos se adapta sola con CSS Grid.
+
+### Mediciones de `<main>`
+
+Se utiliza la intersección visible del rectángulo de `<main>` con el viewport,
+dividida entre la superficie total de la pantalla. La medida se obtiene sin scroll,
+con los tamaños indicados en el enunciado.
+
+| Página | Viewport | Superficie visible | Evidencia |
+| --- | --- | ---: | --- |
+| Turnos | 390 × 844 | **81,3 %** | [Captura](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | **84,1 %** | [Captura](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | **74,8 %** | [Captura](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | **81,3 %** | [Captura](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | **84,1 %** | [Captura](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | **75,5 %** | [Captura](docs/medidas/reserva-1440.png) |
+
+**Barra fija en móvil.** El cálculo del enunciado cuenta la franja ocupada por
+la navegación inferior como parte de `<main>` cuando sus rectángulos se solapan.
+A 390 × 844 la barra mide aproximadamente 69 px de alto: al descontar esa franja,
+la superficie realmente despejada del contenido es de **aproximadamente 74,1 %**
+(81,3 % menos `342 × 69 / (390 × 844) × 100`). El relleno inferior de `.pagina`
+evita que la barra tape el pie cuando se llega al final.
+
+Las imágenes presentan una **captura real de la página en Chromium y la salida del
+cálculo ejecutado en ese navegador**. La columna de resultados está compuesta para
+facilitar la lectura y no pretende ser una captura literal de la interfaz de DevTools.
+Los datos de medición están también en `docs/medidas/mediciones.json`.
+
+### Cascada y especificidad
+
+Al introducir `.turnos__lista`, se sustituyó en `index.html` la clase antigua
+`.formulario__tarjetas`, que establecía `display: flex` en la capa `components`.
+La nueva clase `.turnos__lista` establece `display: grid` en `layout`.
+**Ambos selectores tienen especificidad `(0,1,0)`, pero `components` está declarada
+después de `layout`**, de manera que, si se dejaran ambas clases sobre el mismo
+nodo, ganaría `display: flex`. La solución es usar exclusivamente `.turnos__lista`
+en el contenedor de turnos, no aumentar especificidad ni recurrir a `!important`.
+
+El único `@media` fuera del mixin de anchura que se conserva de la plantilla es
+`prefers-reduced-motion`, una preferencia de accesibilidad y no un breakpoint.
+Para las anchuras solo se utiliza `@include desde("md"|"lg"|"xl")`.
+
+Decisiones y alternativas descartadas: `docs/decisiones.md`, apartado
+**Decisiones por dispositivo**.
