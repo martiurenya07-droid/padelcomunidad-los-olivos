@@ -1,0 +1,10 @@
+// La tabla puede desplazarse dentro de su región, sin ensanchar el documento.
+@use "../abstracts" as *;
+
+@layer layout {
+  .desplazable {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}

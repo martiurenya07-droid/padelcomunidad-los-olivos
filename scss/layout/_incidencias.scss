@@ -1,0 +1,9 @@
+// Los controles de incidencias no superan el ancho del contenedor.
+@use "../abstracts" as *;
+
+@layer layout {
+  .pagina textarea {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+}

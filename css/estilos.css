@@ -206,8 +206,13 @@
 }
 @layer layout {
   .contenedor {
-    inline-size: min(100% - 2 * var(--espacio-s), 75rem);
+    inline-size: min(100% - 2 * var(--espacio-m), 75rem);
     margin-inline: auto;
+  }
+  @media (min-width: 48em) {
+    .contenedor {
+      inline-size: min(100% - 2 * var(--espacio-l), 75rem);
+    }
   }
   @media (min-width: 64em) {
     .contenedor {
@@ -363,6 +368,19 @@
     .pagina > .pie {
       margin-block-start: var(--espacio-m);
     }
+  }
+}
+@layer layout {
+  .desplazable {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}
+@layer layout {
+  .pagina textarea {
+    inline-size: 100%;
+    max-inline-size: 100%;
   }
 }
 @layer components {

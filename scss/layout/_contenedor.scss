@@ -8,8 +8,12 @@
 
 @layer layout {
   .contenedor {
-    inline-size: min(100% - 2 * var(--espacio-s), 75rem);
+    inline-size: min(100% - 2 * var(--espacio-m), 75rem);
     margin-inline: auto;
+
+    @include desde("md") {
+      inline-size: min(100% - 2 * var(--espacio-l), 75rem);
+    }
 
     @include desde("lg") {
       inline-size: min(100% - 2 * var(--espacio-xl), 75rem);
