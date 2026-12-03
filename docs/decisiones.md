@@ -53,3 +53,60 @@ Todos los estados interactivos deben poder identificarse sin depender solo del c
 | Cascada | `@layer` y selectores propios | `@layer` y selectores propios | Convenciones y estilos del framework que hay que integrar |
 
 **Decisión:** Ruta B con VS Code, Sass modular y CSS propio. Se ajusta a la plantilla y a la prohibición de frameworks CSS y JavaScript de esta fase. Sass organiza mapas, mixins y compilación; las Custom Properties permiten cambiar de tema en el navegador. Se descarta hacer primero el diseño en Figma o Penpot porque añadiría un paso de traspaso de valores sin aportar una ventaja necesaria en este encargo.
+
+
+## Decisiones por dispositivo (Fase 3)
+
+### Navegación móvil y escritorio
+
+La navegación principal conserva un único `<nav class="menu">` y las mismas tres
+opciones en todas las anchuras. Por debajo de 768 px se fija abajo para facilitar
+el acceso con el pulgar; desde `md` vuelve a la cabecera y aprovecha la anchura
+adicional sin duplicar enlaces. La propiedad local `--altura-menu` y el relleno
+inferior de `.pagina` impiden que el pie quede debajo de la barra.
+
+**Orden del foco:** al pulsar Tab se sigue el orden del HTML: marca, menú y luego
+contenido. En móvil el menú está representado abajo, por lo que existe un salto
+visual del foco desde arriba hasta abajo y de nuevo al cuerpo. No altera el
+orden lógico de lectura ni elimina controles, pero conviene mantener un foco
+claramente visible y comprobarlo solo con teclado.
+
+### Resumen y formulario de reserva
+
+En móvil, el resumen se muestra antes del formulario: primero se verifica el
+turno y después se eligen invitados y se aceptan las normas. Desde `lg`, CSS Grid
+sitúa el formulario a la izquierda y el resumen a la derecha sin modificar ese
+orden del documento. `position: sticky`, `align-self: start` y `align-content:
+start` conservan el resumen a la vista sin estirar la tarjeta verticalmente.
+Esta solución mantiene la lectura accesible y permite reutilizar los componentes.
+
+### Rejilla de turnos sin puntos de corte
+
+La lista utiliza `repeat(auto-fill, minmax(min(100%, 14rem), 1fr))` para crear
+columnas solo cuando existe espacio suficiente. `min(100%, 14rem)` impide que
+una tarjeta fuerce un ancho mayor que su contenedor si se amplía el texto.
+Así no hacen falta reglas diferentes para cada tipo de dispositivo.
+
+### Índice en los documentos de lectura
+
+Las normas y los textos legales presentan índice superior y secciones en una
+columna en móvil. Desde `lg`, el índice pasa al lateral y permanece visible al
+desplazarse. El breakpoint `xl` aumenta ligeramente el ancho reservado al
+índice para evitar líneas demasiado cortas en pantallas amplias.
+
+### Alternativa descartada y comparación
+
+Se valoró ocultar el menú de móvil detrás de un botón desplegable. Se descartó
+porque solo hay tres destinos y la barra fija permite acceder a ellos con una
+acción, sin JavaScript y con objetivos táctiles de al menos 44 px. La contrapartida
+es que ocupa una franja de la pantalla: por eso se reserva espacio al final del
+contenido y se explica su efecto en las mediciones del README.
+
+La comparación visual se puede observar en las capturas de [Turnos a 390 px]
+(medidas/index-390.png) y [Turnos a 1440 px](medidas/index-1440.png), y en
+[Confirmar reserva a 390 px](medidas/reserva-390.png) frente a
+[1440 px](medidas/reserva-1440.png). La versión móvil prioriza el flujo vertical;
+la versión de escritorio reduce el desplazamiento del resumen sin duplicar el HTML.
+La arquitectura se mantiene en `scss/layout/` y los componentes conservan sus
+estilos en `scss/components/`, por lo que el mantenimiento no depende de modificar
+múltiples páginas para cada anchura.
