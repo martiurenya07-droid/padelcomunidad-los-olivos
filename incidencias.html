@@ -30,16 +30,14 @@
     <main id="contenido" class="contenedor portal" tabindex="-1">
     <h1>Comunicar una incidencia</h1>
     <form class="formulario" action="incidencias.html">
-      <label>Tipo de incidencia</label>
-      <br>
-      <input type="radio" id="pista" name="incidencia" value="pista">
-      <label for="pista">Estado de la pista</label>
-      <input type="radio" id="iluminacion" name="incidencia" value="iluminacion">
-      <label for="iluminacion">Iluminación</label><br>
-      <input type="radio" id="pago" name="incidencia" value="pago">
-      <label for="pago">Pago</label><br>
-      <br>
-      <br>
+      <fieldset class="formulario__grupo">
+        <legend>Tipo de incidencia</legend>
+        <div class="formulario__opciones">
+          <label class="formulario__opcion"><input type="radio" name="incidencia" value="pista" required> Estado de la pista</label>
+          <label class="formulario__opcion"><input type="radio" name="incidencia" value="iluminacion"> Iluminación</label>
+          <label class="formulario__opcion"><input type="radio" name="incidencia" value="pago"> Pago</label>
+        </div>
+      </fieldset>
       <label for="nombre">Pista afectada</label>
       <input type="text" id="nombre" name="nombre" />
       <br>
