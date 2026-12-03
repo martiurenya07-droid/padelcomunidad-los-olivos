@@ -706,6 +706,48 @@
     font-weight: 700;
   }
 }
+@layer components {
+  .boton {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    display: inline-flex;
+    gap: var(--espacio-2xs);
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--espacio-xs);
+    padding-inline: var(--espacio-m);
+    border: 2px solid transparent;
+    border-radius: var(--radio-control);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .boton:hover {
+    background-color: var(--color-acento-hover);
+  }
+  .boton:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  .boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .boton--bloque {
+    inline-size: 100%;
+  }
+  .boton--secundario {
+    border-color: currentcolor;
+    background-color: transparent;
+    color: var(--color-acento);
+  }
+  .boton--secundario:hover {
+    background-color: var(--color-acento-tenue);
+  }
+}
 @layer utilities {
   .visualmente-oculto {
     position: absolute !important;
