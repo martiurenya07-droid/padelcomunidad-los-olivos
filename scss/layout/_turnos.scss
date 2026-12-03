@@ -1,0 +1,12 @@
+// min(100%, 14rem) permite que cada tarjeta se ajuste al espacio disponible.
+// Con 14rem a secas, el zoom del texto al 200 % podría desbordar la columna.
+@use "../abstracts" as *;
+
+@layer layout {
+  .turnos__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--espacio-s);
+    min-inline-size: 0;
+  }
+}

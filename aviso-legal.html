@@ -24,7 +24,7 @@
   </header>
   <main id="contenido" class="contenedor portal" tabindex="-1">
     <article class="lectura">
-      <h1>Aviso legal</h1>
+      <h1 class="lectura__titulo">Aviso legal</h1>
     <p class="lectura__intro">Información del titular conforme al esquema del artículo 10 de la LSSI.</p>
       <!-- Los enlaces del indice apuntan a los id de los h2 de cada seccion. -->
       <nav class="lectura__indice" aria-label="Índice de Aviso legal">
@@ -36,7 +36,8 @@
           <li><a href="#responsabilidad">Responsabilidad</a></li>
         </ol>
       </nav>
-    <section class="lectura__seccion" aria-labelledby="titular">
+      <div class="lectura__cuerpo">
+<section class="lectura__seccion" aria-labelledby="titular">
       <h2 id="titular">Datos del titular</h2>
       <p>El titular ficticio del portal es Comunidad de Propietarios Urbanización Los Olivos, CIF H-00000005, con domicilio en Paseo de Los Olivos, 10 · 00000 Localidad Ficticia y correo electrónico administracion@losolivos.example.</p>
       <p>Estos datos son íntegramente ficticios y se emplean exclusivamente en un proyecto académico de Diseño de Interfaces Web. No identifican a una entidad real.</p>
@@ -56,6 +57,7 @@
       <p>La comunidad ficticia no asume responsabilidad por decisiones tomadas a partir de ejemplos académicos, números de reserva simulados o importes meramente ilustrativos.</p>
       <p>Antes de implantar un servicio real deberían verificarse las normas comunitarias, la seguridad, la gestión de pagos y el contenido de los avisos legales.</p>
     </section>
+      </div>
     </article>
   </main>
   <footer class="pie">

@@ -23,7 +23,8 @@
   </header>
   <main id="contenido" class="contenedor portal" tabindex="-1">
     <article class="lectura">
-      <h1>[Título del documento]</h1>
+      <h1 class="lectura__titulo">[Título del documento]</h1>
+      <p class="lectura__intro">[Introducción al documento]</p>
       <nav class="lectura__indice" aria-label="Índice del documento">
         <h2 class="lectura__indice-titulo">Contenido</h2>
         <ol>
@@ -31,7 +32,8 @@
           <li><a href="#apartado-2">[Apartado 2]</a></li>
         </ol>
       </nav>
-      <section class="lectura__seccion" aria-labelledby="apartado-1">
+      <div class="lectura__cuerpo">
+<section class="lectura__seccion" aria-labelledby="apartado-1">
         <h2 id="apartado-1">[Apartado 1]</h2>
         <p class="hueco">[Texto largo]</p>
       </section>
@@ -39,6 +41,7 @@
         <h2 id="apartado-2">[Apartado 2]</h2>
         <p class="hueco">[Texto largo]</p>
       </section>
+      </div>
     </article>
   </main>
   <footer class="pie">

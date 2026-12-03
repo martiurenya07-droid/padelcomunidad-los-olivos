@@ -1,0 +1,52 @@
+// En móvil el índice precede al contenido; desde lg pasa a una columna lateral.
+@use "../abstracts" as *;
+
+@layer layout {
+  .lectura {
+    max-inline-size: 75ch;
+    min-inline-size: 0;
+
+    @include desde("lg") {
+      max-inline-size: none;
+      grid-template-columns: minmax(12rem, 14rem) minmax(0, 1fr);
+      align-content: start;
+    }
+
+    @include desde("xl") {
+      grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    }
+  }
+
+  .lectura__titulo {
+    @include desde("lg") {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .lectura__intro {
+    @include desde("lg") {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .lectura__indice {
+    @include desde("lg") {
+      grid-column: 1;
+      grid-row: 3;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+  }
+
+  .lectura__cuerpo {
+    display: grid;
+    gap: var(--espacio-l);
+    min-inline-size: 0;
+
+    @include desde("lg") {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+}
