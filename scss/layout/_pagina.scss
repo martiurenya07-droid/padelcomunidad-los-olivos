@@ -1,0 +1,12 @@
+// La rejilla permite que el pie alcance el borde inferior en páginas cortas.
+@use "../abstracts" as *;
+
+@layer layout {
+  .pagina {
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-block-size: 100dvh;
+  }
+}
