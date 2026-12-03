@@ -22,12 +22,11 @@
       </nav>
     </div>
   </header>
-  <main id="contenido" class="contenedor portal" tabindex="-1">
-    <h1>Confirmar reserva</h1>
-    <p class="portal__intro">Comprueba los detalles, elige los invitados y acepta las normas antes de continuar.</p>
+  <main id="contenido" class="contenedor portal reserva" tabindex="-1">
+    <h1 class="reserva__titulo">Confirmar reserva</h1>
+    <p class="portal__intro reserva__intro">Comprueba los detalles, elige los invitados y acepta las normas antes de continuar.</p>
     <!-- El formulario utiliza radios para los invitados y contiene un aviso informativo del pago por Bizum. -->
-    <form class="formulario" action="justificante.html" method="get">
-      <section class="resumen" aria-labelledby="titulo-resumen">
+      <section class="resumen reserva__resumen" aria-labelledby="titulo-resumen">
         <h2 id="titulo-resumen">Resumen del turno</h2>
         <p class="formulario__ayuda">Datos de ejemplo del prototipo. Esta página no recupera automáticamente los parámetros de la pantalla anterior.</p>
         <dl class="resumen__lista">
@@ -37,6 +36,7 @@
           <div class="resumen__fila"><dt class="resumen__etiqueta">Pista</dt><dd class="resumen__valor">Central</dd></div>
         </dl>
       </section>
+    <form class="formulario reserva__formulario" action="justificante.html" method="get">
       <fieldset class="invitados">
         <legend class="invitados__titulo">¿Cuántos invitados no residentes asistirán?</legend>
         <label class="invitados__opcion"><input class="invitados__control" type="radio" name="invitados" value="0" checked required> 0 invitados</label>

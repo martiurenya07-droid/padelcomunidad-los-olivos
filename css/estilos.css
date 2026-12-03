@@ -383,6 +383,45 @@
     max-inline-size: 100%;
   }
 }
+@layer layout {
+  .reserva {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  @media (min-width: 64em) {
+    .reserva {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+  }
+  @media (min-width: 64em) {
+    .reserva__titulo {
+      grid-column: 1/-1;
+    }
+  }
+  @media (min-width: 64em) {
+    .reserva__intro {
+      grid-column: 1/-1;
+    }
+  }
+  @media (min-width: 64em) {
+    .reserva__resumen {
+      grid-column: 2;
+      grid-row: 3;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+  }
+  .reserva__formulario {
+    min-inline-size: 0;
+  }
+  @media (min-width: 64em) {
+    .reserva__formulario {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+}
 @layer components {
   .boton {
     min-block-size: 2.75rem;

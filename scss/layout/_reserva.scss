@@ -1,0 +1,44 @@
+// El orden del DOM se conserva: título, introducción, resumen y formulario.
+@use "../abstracts" as *;
+
+@layer layout {
+  .reserva {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+
+    @include desde("lg") {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+  }
+
+  .reserva__titulo {
+    @include desde("lg") {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .reserva__intro {
+    @include desde("lg") {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .reserva__resumen {
+    @include desde("lg") {
+      grid-column: 2;
+      grid-row: 3;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+  }
+
+  .reserva__formulario {
+    min-inline-size: 0;
+
+    @include desde("lg") {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+}
