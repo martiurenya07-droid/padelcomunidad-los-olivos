@@ -8,5 +8,20 @@
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     min-block-size: 100dvh;
+    padding-block-end: var(--altura-menu);
+
+    @include desde("md") {
+      padding-block-end: 0;
+    }
+
+    @include desde("lg") {
+      & > main {
+        padding-block: var(--espacio-m);
+      }
+
+      & > .pie {
+        margin-block-start: var(--espacio-m);
+      }
+    }
   }
 }
