@@ -24,34 +24,42 @@
     <h1>Comunicar una incidencia</h1>
     <p class="portal__intro">Indica qué ha sucedido en las instalaciones. Formulario de ejemplo; no introduce datos en un servidor.</p>
     <form class="formulario" action="incidencias.html" method="get">
-      <fieldset class="formulario__grupo">
+      <fieldset class="campo" aria-describedby="error-tipo">
         <legend>Tipo de incidencia</legend>
         <div class="formulario__opciones">
           <label class="formulario__opcion"><input class="formulario__radio" type="radio" name="incidencia" value="pista" required> Estado de la pista</label>
           <label class="formulario__opcion"><input class="formulario__radio" type="radio" name="incidencia" value="iluminacion"> Iluminación</label>
           <label class="formulario__opcion"><input class="formulario__radio" type="radio" name="incidencia" value="pago"> Pago</label>
         </div>
+        <p id="error-tipo" class="campo__error">⚠ Elige el tipo de incidencia.</p>
       </fieldset>
-      <div class="formulario__grupo">
+      <div class="campo">
         <label for="nombre">Pista afectada</label>
-        <input type="text" id="nombre" name="nombre" required>
+        <input type="text" id="nombre" name="nombre" required aria-describedby="error-nombre">
+        <p id="error-nombre" class="campo__error">⚠ Indica la pista afectada.</p>
       </div>
-      <div class="formulario__grupo">
+      <div class="campo">
         <label for="fecha">Fecha</label>
-        <input type="date" id="fecha" name="fecha" required>
+        <input type="date" id="fecha" name="fecha" required aria-describedby="error-fecha">
+        <p id="error-fecha" class="campo__error">⚠ Indica la fecha de la incidencia.</p>
       </div>
-      <div class="formulario__grupo">
+      <div class="campo">
         <label for="descripcion">Descripción</label>
-        <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+        <textarea id="descripcion" name="descripcion" rows="4" required aria-describedby="error-descripcion"></textarea>
+        <p id="error-descripcion" class="campo__error">⚠ Describe qué ha sucedido.</p>
       </div>
-      <div class="formulario__grupo">
+      <div class="campo">
         <label for="email">Correo (opcional)</label>
-        <input type="email" id="email" name="email">
+        <input type="email" id="email" name="email" aria-describedby="error-email">
+        <p id="error-email" class="campo__error">⚠ Escribe una dirección válida o deja el correo vacío.</p>
       </div>
-      <label class="formulario__aceptacion">
-        <input class="formulario__check" type="checkbox" id="privacidad" name="privacidad" required>
-        <span>He leído la <a href="privacidad.html#incidencias">información de privacidad del formulario</a>.</span>
-      </label>
+      <div class="campo">
+        <label class="formulario__aceptacion">
+          <input class="formulario__check" type="checkbox" id="privacidad" name="privacidad" required aria-describedby="error-privacidad">
+          <span>He leído la <a href="privacidad.html#incidencias">información de privacidad del formulario</a>.</span>
+        </label>
+        <p id="error-privacidad" class="campo__error">⚠ Lee y acepta la información de privacidad antes de enviar.</p>
+      </div>
       <div class="formulario__acciones">
         <button class="boton" type="submit">Enviar</button>
         <button class="boton boton--secundario" type="reset">Borrar formulario</button>

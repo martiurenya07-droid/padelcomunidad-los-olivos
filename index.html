@@ -28,9 +28,10 @@
     <p class="portal__intro">Elige fecha, pista y hora. Cada turno dura 60 minutos y las pistas abren de 08:30 a 22:30.</p>
     <!-- Los fieldset agrupan las pistas y los turnos; un radio deshabilitado representa una franja ocupada. -->
     <form class="formulario" action="reserva.html" method="get">
-      <div class="formulario__grupo">
+      <div class="campo">
         <label for="fecha-reserva">Fecha de la reserva</label>
-        <input id="fecha-reserva" name="fecha" type="date" required>
+        <input id="fecha-reserva" name="fecha" type="date" required aria-describedby="error-fecha">
+        <p id="error-fecha" class="campo__error">⚠ Elige una fecha para ver los turnos.</p>
       </div>
       <fieldset class="formulario__grupo">
         <legend>¿En qué pista quieres jugar?</legend>

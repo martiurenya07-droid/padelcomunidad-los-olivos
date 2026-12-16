@@ -44,10 +44,6 @@
     }
   }
 
-  :focus-visible {
-    @include foco-visible;
-  }
-
   code {
     font-family: var(--fuente-mono);
     font-size: 0.9em;
@@ -134,7 +130,8 @@
 
   // Controles de formulario.
   input,
-  select {
+  select,
+  textarea {
     @include objetivo-tactil;
 
     max-inline-size: 100%;

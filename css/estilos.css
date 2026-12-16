@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @layer reset, tokens, base, layout, components, utilities;
 @layer tokens {
   :root {
@@ -85,15 +86,6 @@
   h4 {
     overflow-wrap: break-word;
   }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-    }
-  }
 }
 @layer base {
   body {
@@ -124,10 +116,6 @@
   }
   a:hover {
     text-decoration-thickness: 2px;
-  }
-  :focus-visible {
-    outline: 3px solid var(--color-foco);
-    outline-offset: 2px;
   }
   code {
     font-family: var(--fuente-mono);
@@ -193,7 +181,8 @@
     cursor: pointer;
   }
   input,
-  select {
+  select,
+  textarea {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
     max-inline-size: 100%;
@@ -203,6 +192,18 @@
     background-color: var(--color-superficie);
     color: var(--color-texto);
     font: inherit;
+  }
+}
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :user-invalid {
+    border-color: var(--color-error);
   }
 }
 @layer layout {
@@ -501,14 +502,6 @@
   .boton:hover {
     background-color: var(--color-acento-hover);
   }
-  .boton:focus-visible {
-    outline: 3px solid var(--color-foco);
-    outline-offset: 2px;
-  }
-  .boton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
   .boton--bloque {
     inline-size: 100%;
   }
@@ -519,6 +512,13 @@
   }
   .boton--secundario:hover {
     background-color: var(--color-acento-tenue);
+  }
+  .boton:disabled {
+    border-color: var(--color-borde-control);
+    border-style: dashed;
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
+    cursor: not-allowed;
   }
 }
 @layer components {
@@ -556,6 +556,12 @@
     border-color: var(--color-acento);
     background-color: var(--color-acento-tenue);
   }
+  .turno:has(:where(:checked))::after {
+    color: var(--color-texto);
+    font-size: var(--paso-menos-1);
+    font-weight: 700;
+    content: "✓ Seleccionado";
+  }
   .turno:has(:disabled) {
     border-style: dashed;
     color: var(--color-texto-suave);
@@ -583,7 +589,7 @@
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
     display: inline-flex;
-    position: relative;
+    gap: var(--espacio-2xs);
     align-items: center;
     justify-content: center;
     margin: 0;
@@ -595,12 +601,10 @@
     cursor: pointer;
   }
   .invitados__control {
-    position: absolute;
     min-inline-size: 0;
     min-block-size: 0;
-    inline-size: 1px;
-    block-size: 1px;
-    opacity: 0;
+    padding: 0;
+    accent-color: var(--color-acento);
   }
   .invitados__opcion:has(:checked) {
     border-color: var(--color-acento);
@@ -870,54 +874,40 @@
   }
 }
 @layer components {
-  .boton {
-    min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
-    display: inline-flex;
+  .campo {
+    display: grid;
     gap: var(--espacio-2xs);
-    align-items: center;
-    justify-content: center;
-    padding-block: var(--espacio-xs);
-    padding-inline: var(--espacio-m);
-    border: 2px solid transparent;
-    border-radius: var(--radio-control);
-    background-color: var(--color-acento);
-    color: var(--color-sobre-acento);
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 150ms ease;
+    min-inline-size: 0;
   }
-  .boton:hover {
-    background-color: var(--color-acento-hover);
+  .campo__error {
+    display: none;
+    color: var(--color-error);
+    font-size: var(--paso-menos-1);
   }
-  .boton:focus-visible {
-    outline: 3px solid var(--color-foco);
-    outline-offset: 2px;
+  .campo:has(:where(:user-invalid)) {
+    border-inline-start: 4px solid var(--color-error);
+    padding-inline-start: var(--espacio-2xs);
   }
-  .boton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .boton--bloque {
-    inline-size: 100%;
-  }
-  .boton--secundario {
-    border-color: currentcolor;
-    background-color: transparent;
-    color: var(--color-acento);
-  }
-  .boton--secundario:hover {
-    background-color: var(--color-acento-tenue);
+  .campo:has(:where(:user-invalid)) .campo__error {
+    display: block;
   }
 }
 @layer utilities {
   .visualmente-oculto {
-    position: absolute !important;
-    inline-size: 1px !important;
-    block-size: 1px !important;
-    overflow: hidden !important;
-    clip-path: inset(50%) !important;
-    white-space: nowrap !important;
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms;
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+    }
   }
 }

@@ -44,15 +44,6 @@
       "rules": {
         "color-no-hex": null
       }
-    },
-    {
-      "files": [
-        "scss/base/_reset.scss",
-        "scss/utilities/**/*.scss"
-      ],
-      "rules": {
-        "declaration-no-important": null
-      }
     }
   ]
 }

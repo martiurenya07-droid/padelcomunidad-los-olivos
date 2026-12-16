@@ -20,7 +20,7 @@
       @include objetivo-tactil;
 
       display: inline-flex;
-      position: relative;
+      gap: var(--espacio-2xs);
       align-items: center;
       justify-content: center;
       margin: 0;
@@ -33,12 +33,10 @@
     }
 
     &__control {
-      position: absolute;
       min-inline-size: 0;
       min-block-size: 0;
-      inline-size: 1px;
-      block-size: 1px;
-      opacity: 0;
+      padding: 0;
+      accent-color: var(--color-acento);
     }
 
     &__opcion:has(:checked) {

@@ -43,6 +43,13 @@
       background-color: var(--color-acento-tenue);
     }
 
+    &:has(:where(:checked))::after {
+      color: var(--color-texto);
+      font-size: var(--paso-menos-1);
+      font-weight: 700;
+      content: "✓ Seleccionado";
+    }
+
     // El turno ocupado no se puede elegir.
     &:has(:disabled) {
       border-style: dashed;
