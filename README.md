@@ -65,8 +65,12 @@ con los tamaños indicados en el enunciado.
 | Confirmar reserva | 390 × 844 | **81,3 %** | [Captura](docs/medidas/reserva-390.png) |
 | Confirmar reserva | 768 × 1024 | **84,1 %** | [Captura](docs/medidas/reserva-768.png) |
 | Confirmar reserva | 1440 × 900 | **75,5 %** | [Captura](docs/medidas/reserva-1440.png) |
+| Turnos (Fase 4) | 390 × 844 | **75,0 %** | Medición en Chromium con selector de tema |
+| Confirmar reserva (Fase 4) | 390 × 844 | **75,0 %** | Medición en Chromium con selector de tema |
 
-**Barra fija en móvil.** El cálculo del enunciado cuenta la franja ocupada por
+Con el selector de tema, la cabecera mide 121,94 px a 390 × 844. Las dos páginas mantienen el intervalo exigido del 50 al 85 %. Las seis filas anteriores y sus capturas corresponden a la Fase 3.
+
+**Barra fija en móvil (Fase 3).** El cálculo del enunciado cuenta la franja ocupada por
 la navegación inferior como parte de `<main>` cuando sus rectángulos se solapan.
 A 390 × 844 la barra mide aproximadamente 69 px de alto: al descontar esa franja,
 la superficie realmente despejada del contenido es de **aproximadamente 74,1 %**

@@ -4,7 +4,7 @@
 // tipográfica y el espaciado a partir de los propios tokens.
 // La muestra recibe su valor por una Custom Property en línea:
 //   <span class="muestra" style="--muestra: var(--color-acento)"></span>
-// Es el ÚNICO uso legítimo de style="" en el proyecto (RA2 · CE b).
+// La guía pasa datos a las muestras mediante Custom Properties.
 // =============================================================
 @use "../abstracts" as *;
 
@@ -79,19 +79,5 @@
     block-size: var(--espacio-s);
     border-radius: var(--radio-control);
     background-color: var(--color-acento);
-  }
-
-  .selector-tema {
-    display: flex;
-    gap: var(--espacio-s);
-    align-items: center;
-    border: 0;
-    padding: 0;
-
-    legend {
-      float: inline-start;
-      margin-inline-end: var(--espacio-2xs);
-      font-weight: 700;
-    }
   }
 }
