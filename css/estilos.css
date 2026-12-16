@@ -943,6 +943,20 @@
     accent-color: var(--color-sobre-acento);
   }
 }
+@layer components {
+  .ocupacion {
+    display: grid;
+    gap: var(--espacio-2xs);
+    min-inline-size: 12ch;
+  }
+  .ocupacion::before {
+    block-size: var(--espacio-xs);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-pildora);
+    background: linear-gradient(to right, var(--color-acento) var(--ocupacion, 0%), var(--color-superficie) var(--ocupacion, 0%));
+    content: "";
+  }
+}
 @page {
   size: a4;
   margin: 15mm;

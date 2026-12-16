@@ -36,11 +36,11 @@
       <table class="tabla-reservas">
         <caption class="tabla-reservas__titulo">Mis reservas de ejemplo</caption>
         <thead>
-          <tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Pista</th><th scope="col">Acción</th></tr>
+          <tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Pista</th><th scope="col">Ocupación</th><th scope="col">Acción</th></tr>
         </thead>
         <tbody>
-          <tr><td>20/11/2026</td><td>18:00–19:00</td><td>Central</td><td><button class="boton boton--secundario" type="button" aria-label="Cancelar reserva del 20 de noviembre, pista Central" aria-describedby="cancelacion-info">Cancelar</button></td></tr>
-          <tr><td>22/11/2026</td><td>10:30–11:30</td><td>Norte</td><td><button class="boton boton--secundario" type="button" aria-label="Cancelar reserva del 22 de noviembre, pista Norte" aria-describedby="cancelacion-info">Cancelar</button></td></tr>
+          <tr><td>20/11/2026</td><td>18:00–19:00</td><td>Central</td><td><span class="ocupacion" style="--ocupacion: 75%">3 de 4 plazas</span></td><td><button class="boton boton--secundario" type="button" aria-label="Cancelar reserva del 20 de noviembre, pista Central" aria-describedby="motivo-cancelacion" disabled>Cancelar</button> <small id="motivo-cancelacion">Menos de 12 h para el turno (ejemplo)</small></td></tr>
+          <tr><td>22/11/2026</td><td>10:30–11:30</td><td>Norte</td><td><span class="ocupacion" style="--ocupacion: 50%">2 de 4 plazas</span></td><td><button class="boton boton--secundario" type="button" aria-label="Cancelar reserva del 22 de noviembre, pista Norte" aria-describedby="cancelacion-info">Cancelar</button></td></tr>
         </tbody>
       </table>
     </div>
