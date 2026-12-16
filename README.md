@@ -80,7 +80,7 @@ Los datos de medición están también en `docs/medidas/mediciones.json`.
 
 ### Cascada y especificidad
 
-Al introducir `.turnos__lista`, se sustituyó en `index.html` la clase antigua
+**Conflicto n.º 1: rejilla de turnos (Fase 3).** Al introducir `.turnos__lista`, se sustituyó en `index.html` la clase antigua
 `.formulario__tarjetas`, que establecía `display: flex` en la capa `components`.
 La nueva clase `.turnos__lista` establece `display: grid` en `layout`.
 **Ambos selectores tienen especificidad `(0,1,0)`, pero `components` está declarada
@@ -94,3 +94,14 @@ Para las anchuras solo se utiliza `@include desde("md"|"lg"|"xl")`.
 
 Decisiones y alternativas descartadas: `docs/decisiones.md`, apartado
 **Decisiones por dispositivo**.
+
+### Conflicto n.º 2: aviso de pago condicional (Fase 4)
+
+Desglose de los selectores que ocultan el aviso:
+
+- `.reserva__formulario:has([name="invitados"][value="0"]:checked) .aviso`: clase (0,1,0) + dos atributos (0,2,0) + pseudoclase (0,1,0) dentro de :has() + clase (0,1,0) = **(0,5,0)**. Stylelint lo rechaza porque supera (0,2,0).
+- `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso`: clase (0,1,0) + :has(:where(...)) (0,0,0) + clase (0,1,0) = **(0,2,0)**. :where() anula la especificidad de su contenido.
+
+**Capas:** si la regla condicional se coloca en `layout`, pierde contra `.aviso { display: grid; }` (0,1,0) de `components`, aunque sea más específica. Por eso las dos están en `components` y la condición (0,2,0) gana al componente (0,1,0).
+
+**Orden:** `.reserva__formulario .aviso__total` y el selector generado para `.aviso__total--2` tienen (0,2,0) y ambos están en `components`. Si el bucle va primero, gana el `display: none` posterior y no se ve ningún importe. El bucle va después para mostrar solo el output correspondiente.
