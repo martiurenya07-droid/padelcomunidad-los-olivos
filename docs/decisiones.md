@@ -110,3 +110,9 @@ la versión de escritorio reduce el desplazamiento del resumen sin duplicar el H
 La arquitectura se mantiene en `scss/layout/` y los componentes conservan sus
 estilos en `scss/components/`, por lo que el mantenimiento no depende de modificar
 múltiples páginas para cada anchura.
+
+## Hojas alternativas (Fase 4)
+
+- **Tema:** se mantienen los mismos componentes en claro y oscuro; solo cambian los tokens de color mediante `light-dark()` y `color-scheme`. De este modo no se duplican estilos y se conserva la comprobación de contraste.
+- **Al navegar:** se vuelve a Sistema porque los documentos no comparten el estado de los radios. Se resiente la heurística de Nielsen de consistencia y estándares (también el control y libertad de la persona al tener que repetir su elección). Sistema respeta la preferencia del dispositivo sin imponer un color ni necesitar guardar datos.
+- **Impresión:** el justificante mantiene la marca, el contenido de la reserva y los datos de contacto. Se ocultan menú, salto, selector de tema, enlaces de navegación legal y botones porque no tienen función interactiva en papel. Se evita la rejilla de pantalla, se usa A4 con 15 mm de margen y se imprimen las direcciones de los enlaces ordinarios. Los tokens del papel garantizan negro sobre blanco incluso si se marca Oscuro.

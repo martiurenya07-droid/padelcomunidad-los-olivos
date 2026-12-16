@@ -2,9 +2,18 @@
 @use "../abstracts" as *;
 
 @layer layout {
-  .pagina {
+  // El navegador reserva la franja de la barra fija al desplazar el foco.
+  :where(:root:has(.pagina)) {
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
 
+    scroll-padding-block-end: calc(var(--altura-menu) + var(--espacio-2xs));
+
+    @include desde("md") {
+      scroll-padding-block-end: 0;
+    }
+  }
+
+  .pagina {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     min-block-size: 100dvh;

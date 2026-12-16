@@ -351,8 +351,16 @@
   }
 }
 @layer layout {
-  .pagina {
+  :where(:root:has(.pagina)) {
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    scroll-padding-block-end: calc(var(--altura-menu) + var(--espacio-2xs));
+  }
+  @media (min-width: 48em) {
+    :where(:root:has(.pagina)) {
+      scroll-padding-block-end: 0;
+    }
+  }
+  .pagina {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     min-block-size: 100dvh;

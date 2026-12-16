@@ -17,6 +17,7 @@ Proyecto académico de **Diseño de Interfaces Web (0615) · 2.º DAW · Curso 2
 | `normas.html` | Normas de uso |
 | `aviso-legal.html` | Aviso legal LSSI |
 | `privacidad.html` | Privacidad RGPD |
+| `incidencias.html` | Comunicación de incidencias (integrada en Fase 3) |
 
 Las dos plantillas originales de trabajo están en `plantilla-tarea.html` y `plantilla-lectura.html`. El mapa editable en diagrams.net es `docs/mapa-navegacion.drawio`; su versión exportable SVG está en `docs/mapa-navegacion.svg`.
 
@@ -29,7 +30,7 @@ npm run dev    # Sass en vigilancia
 npm run check  # compila Sass + pasa Stylelint
 ```
 
-Abre `index.html` en navegador/Live Preview y recorre las siete páginas. Para ver el sistema de diseño original, abre `guia.html`.
+Abre `index.html` en navegador/Live Preview y recorre las ocho páginas. Para ver el sistema de diseño original, abre `guia.html`.
 
 **Importante:** la Fase 2 es una **maqueta HTML de navegación**. No contiene backend ni JavaScript. Los formularios pasan a la siguiente página pero no registran reservas, los ejemplos de justificante no se generan a partir de los datos elegidos y los botones de cancelación son ilustrativos. La funcionalidad real deberá implementarse en una fase posterior.
 
@@ -39,7 +40,7 @@ Abre `index.html` en navegador/Live Preview y recorre las siete páginas. Para v
 - Primer enlace de teclado «Saltar al contenido»; enlace activo marcado con `aria-current="page"`.
 - Radios agrupados en `fieldset` con `legend`, controles etiquetados; turnos ocupados sin nombres de viviendas.
 - Estilos SCSS comprobables con `npm run check`; contraste integrado en Sass.
-- **Validación HTML:** se incluyen las nueve capturas de resultados del validador W3C (siete páginas y dos plantillas) en `docs/validacion/`. `npm run check` valida Sass y Stylelint; la validación HTML se realiza por separado.
+- **Validación HTML:** se incluyen las capturas de resultados del validador W3C de las fases anteriores en `docs/validacion/`. `npm run check` valida Sass y Stylelint; la validación HTML se realiza por separado.
 
 Más información: `docs/ficha-caso.md`, `docs/decisiones.md` (Fase 1) y `docs/fase2-decisiones.md` (Fase 2).
 
@@ -92,9 +93,7 @@ después de `layout`**, de manera que, si se dejaran ambas clases sobre el mismo
 nodo, ganaría `display: flex`. La solución es usar exclusivamente `.turnos__lista`
 en el contenedor de turnos, no aumentar especificidad ni recurrir a `!important`.
 
-El único `@media` fuera del mixin de anchura que se conserva de la plantilla es
-`prefers-reduced-motion`, una preferencia de accesibilidad y no un breakpoint.
-Para las anchuras solo se utiliza `@include desde("md"|"lg"|"xl")`.
+La Fase 3 empleaba `prefers-reduced-motion` como preferencia de accesibilidad, no como breakpoint. En la Fase 4 se añade `@media print` para el papel. Para las anchuras solo se utiliza `@include desde("md"|"lg"|"xl")`.
 
 Decisiones y alternativas descartadas: `docs/decisiones.md`, apartado
 **Decisiones por dispositivo**.
@@ -109,3 +108,17 @@ Desglose de los selectores que ocultan el aviso:
 **Capas:** si la regla condicional se coloca en `layout`, pierde contra `.aviso { display: grid; }` (0,1,0) de `components`, aunque sea más específica. Por eso las dos están en `components` y la condición (0,2,0) gana al componente (0,1,0).
 
 **Orden:** `.reserva__formulario .aviso__total` y el selector generado para `.aviso__total--2` tienen (0,2,0) y ambos están en `components`. Si el bucle va primero, gana el `display: none` posterior y no se ve ningún importe. El bucle va después para mostrar solo el output correspondiente.
+
+### Conflicto n.º 3: impresión y tema oscuro (Fase 4)
+
+Con Oscuro marcado, `:where(:root:has([name="tema"][value="oscuro"]:checked))` (0,0,0) declara `color-scheme: dark` en la capa `tokens`. Al imprimir, `:root` (0,1,0) declara `color-scheme: light` y los colores del papel en `impresion`. Gana la capa `impresion`, que está después de `tokens`; el papel es negro sobre blanco independientemente de la selección de tema. La especificidad no se compara entre capas distintas.
+
+El selector `a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after` tiene (0,0,2): etiqueta (0,0,1), :where() (0,0,0) y pseudoelemento (0,0,1).
+
+## Estilos en línea
+
+Fuera de la guía de estilo, el único uso de `style` pasa el dato de ocupación de cada fila: `style="--ocupacion: 75%"`. El componente decide el tamaño, el borde y el degradado a partir de ese dato. Escribir `style="width: 75%; background: …"` mezclaría aspecto y contenido, dificultaría el cambio de tema y evitaría la reutilización del componente. La guía emplea la misma idea con las muestras de los tokens.
+
+## Fase 4: interfaz y hojas alternativas
+
+Los campos usan validación nativa del navegador; :user-invalid muestra el error después de interactuar o intentar enviar. Los tres importes de invitados se encuentran en HTML y las reglas de :has() muestran el correspondiente. El tema es independiente en cada página; el justificante tiene una [versión de impresión A4](docs/justificante.pdf). No hay JavaScript ni persistencia. La barra fija reserva espacio de desplazamiento mediante `scroll-padding-block-end`, para que el elemento enfocado con Tab no quede detrás de ella.
