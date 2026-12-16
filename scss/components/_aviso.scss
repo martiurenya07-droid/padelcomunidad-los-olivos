@@ -57,3 +57,24 @@
     }
   }
 }
+
+// Máximo de invitados de la ficha del caso 05.
+$invitados-max: 3;
+
+@layer components {
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  // El bucle genera un selector por opción, del 1 al 3, en estilos.css.
+  // Con un máximo de 2, el límite sería 2 y el HTML tendría dos importes.
+  @for $n from 1 through $invitados-max {
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
+  }
+}

@@ -39,21 +39,25 @@
     <form class="formulario reserva__formulario" action="justificante.html" method="get">
       <fieldset class="invitados">
         <legend class="invitados__titulo">¿Cuántos invitados no residentes asistirán?</legend>
-        <label class="invitados__opcion"><input class="invitados__control" type="radio" name="invitados" value="0" checked required> 0 invitados</label>
-        <label class="invitados__opcion"><input class="invitados__control" type="radio" name="invitados" value="1"> 1 invitado</label>
-        <label class="invitados__opcion"><input class="invitados__control" type="radio" name="invitados" value="2"> 2 invitados</label>
-        <label class="invitados__opcion"><input class="invitados__control" type="radio" name="invitados" value="3"> 3 invitados</label>
+        <label class="invitados__opcion"><input class="invitados__control" type="radio" id="invitados-0" name="invitados" value="0" checked required> Ninguno</label>
+        <label class="invitados__opcion"><input class="invitados__control" type="radio" id="invitados-1" name="invitados" value="1"> 1 invitado</label>
+        <label class="invitados__opcion"><input class="invitados__control" type="radio" id="invitados-2" name="invitados" value="2"> 2 invitados</label>
+        <label class="invitados__opcion"><input class="invitados__control" type="radio" id="invitados-3" name="invitados" value="3"> 3 invitados</label>
       </fieldset>
       <section class="aviso" aria-labelledby="titulo-pago">
         <h2 class="aviso__titulo" id="titulo-pago">Pago de invitados por Bizum</h2>
         <p class="aviso__texto">Cada invitado no residente abona 2,00 € por persona mediante Bizum antes de jugar. Máximo 3 invitados.</p>
         <dl class="aviso__detalle">
           <div class="aviso__fila"><dt class="aviso__etiqueta">Tarifa:</dt><dd class="aviso__valor">2,00 € por invitado</dd></div>
-          <div class="aviso__fila"><dt class="aviso__etiqueta">Importe según invitados:</dt><dd class="aviso__valor aviso__importe">0: 0 € · 1: 2 € · 2: 4 € · 3: 6 €</dd></div>
           <div class="aviso__fila"><dt class="aviso__etiqueta">Bizum:</dt><dd class="aviso__valor">600 000 000</dd></div>
           <div class="aviso__fila"><dt class="aviso__etiqueta">Concepto de ejemplo:</dt><dd class="aviso__valor aviso__concepto"><code>PADEL 3A 2011</code></dd></div>
         </dl>
-        <p class="aviso__texto">El concepto sigue el formato PADEL + vivienda sin espacios + día y mes. Los importes son orientativos: el prototipo no calcula ni cobra pagos.</p>
+        <p class="aviso__importe">Importe:
+          <output class="aviso__total aviso__total--1" for="invitados-1">2,00 €</output>
+          <output class="aviso__total aviso__total--2" for="invitados-2">4,00 €</output>
+          <output class="aviso__total aviso__total--3" for="invitados-3">6,00 €</output>
+        </p>
+        <p class="aviso__texto">El concepto sigue el formato PADEL + vivienda sin espacios + día y mes. Los importes están escritos en el HTML; el prototipo no calcula ni cobra pagos.</p>
       </section>
       <div class="campo">
         <label class="formulario__aceptacion" for="acepto-normas">
